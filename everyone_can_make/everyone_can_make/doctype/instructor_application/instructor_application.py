@@ -109,6 +109,7 @@ class InstructorApplication(Document):
 
 	def _approval_message(self):
 		domains = "".join(f"<li>{row.skill_domain}</li>" for row in self.skill_domains)
+		courses_url = frappe.utils.get_url("/lms/courses")
 		return f"""
 			<p>Hi {self.full_name},</p>
 			<p>Congratulations! Your application to become an Instructor at Everyone Can Make has been approved.</p>
@@ -116,6 +117,9 @@ class InstructorApplication(Document):
 			<ul>{domains}</ul>
 			<p>An account has been created for you at {self.email}. Check your inbox for login instructions,
 			then complete your Instructor profile (availability, rates, certifications).</p>
+			<p style="margin: 20px 0;">
+				<a href="{courses_url}" style="display:inline-block;padding:10px 20px;background-color:#2490ef;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:bold;">Browse Courses</a>
+			</p>
 			<p>Welcome aboard!<br>The Everyone Can Make Team</p>
 		"""
 
