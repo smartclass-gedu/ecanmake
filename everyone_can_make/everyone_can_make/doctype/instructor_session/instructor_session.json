@@ -14,6 +14,7 @@
     "school_booking",
     "instructor_section",
     "instructor",
+    "batch",
     "start_time",
     "end_time",
     "duration_hours",
@@ -72,6 +73,13 @@
       "label": "Instructor",
       "options": "Instructor",
       "reqd": 1
+    },
+    {
+      "description": "LMS Batch this session's students are enrolled through. Setting this grants the instructor the LMS \"Batch Evaluator\" role for this batch, so they can invite/enroll students.",
+      "fieldname": "batch",
+      "fieldtype": "Link",
+      "label": "Batch",
+      "options": "LMS Batch"
     },
     {
       "fieldname": "start_time",
